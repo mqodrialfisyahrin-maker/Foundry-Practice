@@ -8,7 +8,7 @@ contract SavingsTest is Test {
     Savings savings;
     address sammy = address(0x54337);
 
-    received() external payable
+    receive() external payable
 
     function setUp() public {
         savings = new Savings();
