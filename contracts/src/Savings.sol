@@ -22,7 +22,7 @@ contract Savings {
       balances[msg.sender] -= Amount;
       emit Withdrawn(msg.sender, Amount);
 
-      (bool ok, ) = msg.sender.call{value: amount}("");
+      (bool ok, ) = msg.sender.call{value: Amount}("");
       require(ok ,"withdraw failed");
     }
 
