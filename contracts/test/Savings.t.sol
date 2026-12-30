@@ -40,7 +40,7 @@ contract SavingsTest is Test {
 
         vm.prank(sammy);
         savings.withdraw(10 ether);
-        assertEq(savings.getBalance(sammy), 0 )
+        assertEq(savings.getBalance(sammy), 0 );
     }
 
     function test_withdrawRevertZeroAmount() public {
