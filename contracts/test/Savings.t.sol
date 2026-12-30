@@ -22,7 +22,7 @@ contract SavingsTest is Test {
         vm.deal(sammy, 10 ether);
         vm.prank(sammy);
         savings.save{value: 5 ether}();
-        assertEq(savings.getBalance(sammy), 5);
+        assertEq(savings.getBalance(sammy), 5 ether);
     }
 
     function test_SavingWithZeroValue() public {
@@ -62,6 +62,6 @@ contract SavingsTest is Test {
         vm.prank(sammy);
         vm.expectRevert("Insufficient balances");
         savings.withdraw(15 ether);
-        assertEq(savings.getBalance(sammy), 10 ether);
+        assertEq(savings.getBalance(sammy), 5 ether);
     }
 }
