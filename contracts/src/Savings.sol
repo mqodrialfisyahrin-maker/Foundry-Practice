@@ -19,8 +19,8 @@ contract Savings {
       require(Amount > 0, "Amount cannot be zero");
       require(balances[msg.sender] > 0, "Insufficient balances");
 
-      balances[msg.sender] -= Amount;
       emit Withdrawn(msg.sender, Amount);
+      balances[msg.sender] -= Amount;
 
       (bool ok, ) = msg.sender.call{value: Amount}("");
       require(ok ,"withdraw failed");

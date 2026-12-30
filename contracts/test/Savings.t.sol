@@ -14,7 +14,7 @@ contract SavingsTest is Test {
         savings = new Savings();
     }
 
-    function test_balanceIsZero() public {
+    function test_balanceIsZero() public view {
         assertEq(savings.getBalance(sammy), 0);
     }
 
