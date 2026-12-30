@@ -17,7 +17,7 @@ contract Savings {
 
     function withdraw(uint256 Amount) external {
       require(Amount > 0, "Amount cannot be zero");
-      require(balances[msg.sender] > 0, "Insufficient balances");
+      require(balances[msg.sender] >= Amount, "Insufficient balances");
 
       emit Withdrawn(msg.sender, Amount);
       balances[msg.sender] -= Amount;
