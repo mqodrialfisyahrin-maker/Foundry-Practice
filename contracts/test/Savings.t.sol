@@ -51,7 +51,7 @@ contract SavingsTest is Test {
         vm.prank(sammy);
         vm.expectRevert("Amount cannot be zero");
         savings.withdraw(0 ether);
-        assertEq(savings.getBalance(sammy) 10 ether);
+        assertEq(savings.getBalance(sammy), 10 ether);
     }
 
     function test_withdrawRevertInsufficietBalance() public {
